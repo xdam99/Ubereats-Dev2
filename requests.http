@@ -1,0 +1,38 @@
+### Var
+@restarantId=1bc4bb07-f2a1-4f8c-a7f4-a00b12ba57c6
+
+### Register Restaurant
+POST http://localhost:8000/admin/restaurants
+Content-Type: application/json
+
+{ 
+    "name": "La Boucherie",
+    "ownerName": "Damien J",
+    "foodTypes": ["Pizza", "Burger"],
+    "postalcode": "54000",
+    "address": "74 rue de Metz Nancy",
+    "phone": "0612345678",
+    "email": "damienjss02100@gmail.com",
+    "password": "123456"
+}
+
+### Get Restaurants
+GET http://localhost:8000/admin/restaurants
+
+### Gest Restaurant By ID
+GET http://localhost:8000/admin/restaurants/{{restarantId}}
+
+# ### Login
+# POST http://localhost:8000/restaurant/login
+# Content-Type: application/json
+
+# {
+#     "email": "lepetitbistro@gmail.com",
+#     "password": "qwerty"
+# }
+
+#@token=
+
+### Get Profile
+# GET http://localhost:8000/restaurant/profile
+# Authorization: Bearer {{token}}
