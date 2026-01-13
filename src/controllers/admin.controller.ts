@@ -15,7 +15,7 @@ export const registerRestaurant = async (req: Request, res: Response, next: Next
             return res.jsonError(`Email ${body.email} already exists`, 400)
         }
 
-        const salt = await generateSalt();
+        const salt = await generateSalt(body.password);
         const hashedPassword = await hashPassword(body.password, salt);
 
         const restaurant = await prisma.restaurant.create({

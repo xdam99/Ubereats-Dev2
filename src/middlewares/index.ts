@@ -1,2 +1,3 @@
 export * from "./json-api-response.middleware"
-export * from "./authentication.midlleware"
+export * from "./authentication.middleware"
+export * from "./upload.middleware"

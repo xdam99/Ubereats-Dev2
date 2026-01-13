@@ -27,7 +27,6 @@ export function jsonApiResponseMiddleware(
             data
         };
         res.status(statusCode).json(response);
-        next();
     }
 
     res.jsonError = (error: any, statusCode: number = 400) => {
@@ -40,6 +39,6 @@ export function jsonApiResponseMiddleware(
             }
         };
         res.status(statusCode).json(response);
-        next();
     }
+    next();
 }

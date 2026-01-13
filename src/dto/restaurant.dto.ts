@@ -20,3 +20,11 @@ export interface RestaurantPayload {
     foodTypes: string[],
     email: string
 }
+
+export interface EditRestaurantInputs {
+    name: string,
+    ownerName: string,
+    foodTypes: [string],
+    address: string,
+    phone: string
+}

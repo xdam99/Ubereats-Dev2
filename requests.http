@@ -1,5 +1,7 @@
+-- Active: 1768298858616@@127.0.0.1@5432@ubereats
 ### Var
 @restarantId=1bc4bb07-f2a1-4f8c-a7f4-a00b12ba57c6
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImNiNzljNDQ1LTRmMDMtNGQxMC05OWVmLTFjN2RkZjk5NDA5ZCIsIm5hbWUiOiJMZSBQZXRpdCBCaXN0cm8iLCJvd25lck5hbWUiOiJJc2FiZWxsZSBEdXBvbnQiLCJlbWFpbCI6ImxlcGV0aXRiaXN0cm9AZ21haWwuY29tIiwiZm9vZFR5cGVzIjpbIkZyZW5jaCIsIlNlYWZvb2QiXSwiaWF0IjoxNzY4MzEyODk1LCJleHAiOjE3NjgzOTkyOTV9.DwAFq9tfoRk09Ik1-Kq2MusB9tCR7_MYGdyXN9oVmkM
 
 ### Register Restaurant
 POST http://localhost:8000/admin/restaurants
@@ -22,17 +24,50 @@ GET http://localhost:8000/admin/restaurants
 ### Gest Restaurant By ID
 GET http://localhost:8000/admin/restaurants/{{restarantId}}
 
-# ### Login
-# POST http://localhost:8000/restaurant/login
-# Content-Type: application/json
+### Login
+POST http://localhost:8000/restaurant/login
+Content-Type: application/json
 
-# {
-#     "email": "lepetitbistro@gmail.com",
-#     "password": "qwerty"
-# }
-
-#@token=
+{
+    "email": "lepetitbistro@gmail.com",
+    "password": "qwerty"
+}
 
 ### Get Profile
-# GET http://localhost:8000/restaurant/profile
-# Authorization: Bearer {{token}}
+GET http://localhost:8000/restaurant/profile
+Authorization: Bearer {{token}}
+
+### Update profile
+PATCH http://localhost:8000/restaurant/profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "Le Petit Bistro",
+    "ownerName": "Damien",
+    "foodTypes": ["French", "Seafood", "Italian"],
+    "address": "10 Rue de la roquette",
+    "phone": "01 45 67 89 10"
+}
+
+### Update Service availability
+PATCH http://localhost:8000/restaurant/profile/service-available
+Authorization: Bearer {{token}}
+
+### Update Cover Images
+PATCH http://localhost:8000/restaurant/profile/cover-images
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=limite
+
+--limite
+Content-Disposition: form-data; name="images"; filename="restaurant_1.jpg"
+Content-Type: image/jpeg
+
+< ./images/tests/restaurant_1.jpg
+
+--limite
+Content-Disposition: form-data; name="images"; filename="restaurant_2.jpg"
+Content-Type: image/jpeg
+
+< ./images/tests/restaurant_2.jpg
+--limite--
