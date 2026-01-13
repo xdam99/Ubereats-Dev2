@@ -7,7 +7,7 @@ const uploadImage = multer.diskStorage({
         cb(null, "images");
     },
     filename: (req, file, cb) => {
-        cb(null, `${v4}_${file.originalname.split(" ").join("_").toLowerCase()}`);
+        cb(null, `${v4()}_${file.originalname.split(" ").join("_").toLowerCase()}`);
     }
 })
 

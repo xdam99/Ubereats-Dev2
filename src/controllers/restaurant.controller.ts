@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
-import type { EditRestaurantInputs, loginInputs } from "../dto/index";
+import type { EditRestaurantInputs, loginInputs, CreateFoodInputs } from "../dto/index";
 import { isValidPassword, generateSignature, sanitizeRestaurant } from "../utility/index";
 import { prisma } from "../prisma/client";
-import { uploadImageMiddleware, uploadImagesMiddleware } from "../middlewares/index";
+import { uploadImagesMiddleware } from "../middlewares/index";
 
 export const login = async (req: Request, res: Response, next: NextFunction) : Promise <any> => {
     try{
@@ -127,6 +127,33 @@ export const updateCoverImages = [uploadImagesMiddleware,
 
         res.jsonSuccess(sanitizeRestaurant(updatedRestaurant));
 
+    } catch (error) {
+        next(error);
+    }
+}];
+
+export const addFood = [uploadImagesMiddleware, async (req: Request, res: Response, next: NextFunction) : Promise <void> => {
+    try{
+        const {id} = req.user!;
+
+        const body = JSON.parse(req.body.data) as CreateFoodInputs;
+
+        const restaurant = await prisma.restaurant.findUnique({
+            where: {id},
+        });
+
+        if(!restaurant){
+            return res.jsonError("Restaurant not found", 404);
+        }
+        
+        const files = req.files as Express.Multer.File[];
+        const images = files.map(file => file.filename);
+
+        const food = await prisma.food.create({
+            data: { ...body, images, restaurantId: id }
+        });
+
+        res.jsonSuccess(food, 201);
     } catch (error) {
         next(error);
     }

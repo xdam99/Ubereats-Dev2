@@ -27,6 +27,12 @@ model Restaurant {
 model Food {
   id           String     @id @default(uuid())
   name         String
+  description  String
+  category     String
+  foodTypes    String
+  readyTime    Int
+  price        Float
+  images       String[]   @default([])
   restaurantId String
   restaurant   Restaurant @relation(fields: [restaurantId], references: [id])
 }

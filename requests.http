@@ -1,7 +1,7 @@
 -- Active: 1768298858616@@127.0.0.1@5432@ubereats
 ### Var
 @restarantId=1bc4bb07-f2a1-4f8c-a7f4-a00b12ba57c6
-@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImNiNzljNDQ1LTRmMDMtNGQxMC05OWVmLTFjN2RkZjk5NDA5ZCIsIm5hbWUiOiJMZSBQZXRpdCBCaXN0cm8iLCJvd25lck5hbWUiOiJJc2FiZWxsZSBEdXBvbnQiLCJlbWFpbCI6ImxlcGV0aXRiaXN0cm9AZ21haWwuY29tIiwiZm9vZFR5cGVzIjpbIkZyZW5jaCIsIlNlYWZvb2QiXSwiaWF0IjoxNzY4MzEyODk1LCJleHAiOjE3NjgzOTkyOTV9.DwAFq9tfoRk09Ik1-Kq2MusB9tCR7_MYGdyXN9oVmkM
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImQ4Njg1Mzk0LWUzNjAtNDE1Mi1iYTRkLWY5NWNhOWE5NWM3MiIsIm5hbWUiOiJMZSBQZXRpdCBCaXN0cm8iLCJvd25lck5hbWUiOiJJc2FiZWxsZSBEdXBvbnQiLCJlbWFpbCI6ImxlcGV0aXRiaXN0cm9AZ21haWwuY29tIiwiZm9vZFR5cGVzIjpbIkZyZW5jaCIsIlNlYWZvb2QiXSwiaWF0IjoxNzY4MzIxMDUxLCJleHAiOjE3Njg0MDc0NTF9.WGavxnbktaMU3HY5ELgJ7jG52PZNcedj4jbDFZSTJGU
 
 ### Register Restaurant
 POST http://localhost:8000/admin/restaurants
@@ -70,4 +70,29 @@ Content-Disposition: form-data; name="images"; filename="restaurant_2.jpg"
 Content-Type: image/jpeg
 
 < ./images/tests/restaurant_2.jpg
+--limite--
+
+### Add Food
+POST http://localhost:8000/restaurant/foods
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=limite
+
+--limite
+Content-Disposition: form-data; name="data"
+Content-Type: application/json
+
+{
+    "name": "Pates",
+    "description": "Des pates",
+    "category": "pates",
+    "foodTypes": "pates",
+    "readyTime": 15,
+    "price": 15.90
+}
+
+--limite
+Content-disposition: form-data; name="images"; filename="pates.jpg"
+Content-Type: image/jpeg
+
+< ./images/tests/pates.jpg
 --limite--
